@@ -1,127 +1,134 @@
 /* ==========================================================================
-   HAWA theme layer — loaded AFTER styles.css, overrides only.
+   HAWA-inspired theme layer. Loaded AFTER styles.css; overrides only.
    Remove the <link> to this file to return to the original look.
-   Tokens mirror hawabeing.com: cream #f3efe6, forest #2a3326, gold hsl(40 41% 54%),
-   square corners (radius 0), Poppins UI text, light serif headlines, handwritten accents.
+   Direction: serious, restrained, editorial. Flat colour, real photography,
+   a sturdy serif, plain buttons. No decorative flourishes.
+   Palette and square corners follow hawabeing.com.
    ========================================================================== */
 
 :root {
   --forest: #2a3326;
-  --forest-deep: #1d241b;
+  --forest-deep: #232b20;
   --cream: #f3efe6;
   --paper: #f3efe6;
-  --sand: #e6dfd0;
-  --gold: #ba9a59;
+  --sand: #e8e2d4;
+  --gold: #8f7438;           /* darker gold: readable on cream (AA) */
+  --gold-on-dark: #c9ae72;   /* gold for use on forest */
   --ink: #1c1b17;
-  --muted: #6b675c;
-  --line: rgba(42, 51, 38, 0.2);
+  --muted: #5d5a50;
+  --line: rgba(42, 51, 38, 0.22);
   --radius: 0px;
-  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --serif: "Source Serif 4", "Georgia", "Times New Roman", serif;
   --sans: "Poppins", "Manrope", system-ui, sans-serif;
   --body: "Poppins", "Manrope", system-ui, sans-serif;
-  --script: "La Belle Aurore", "Marck Script", cursive;
 }
-html[lang="bg"] { --serif: "Cormorant Garamond", "Times New Roman", serif; }
 
-body { background: var(--cream); font-weight: 300; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+body { background: var(--cream); font-weight: 400; line-height: 1.7; -webkit-font-smoothing: antialiased; }
 
-/* Headlines: light, tight, large — the HAWA serif voice */
+/* Headlines: a grounded serif at sensible sizes, normal spacing */
+h1, h2, h3,
 .hero h1, .section-intro h2, .dual-worlds h2, .evidence h2, .story h2, .hawa h2,
 .process h2, .investment h2, .faq h2, .contact h2,
 .recognition-heading h2, .home-outcomes-heading h2, .home-outcomes-grid h3, .recognition-card p {
   font-family: var(--serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-.hero h1 { line-height: 0.95; }
-
-/* Handwritten accent: HAWA's "through people, places and practices we trust." */
-.hero h1 em, .contact h2 em, .recognition-heading h2 em {
-  font-family: var(--script);
-  font-style: normal;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: #d9b878;
-  display: inline-block;
-  transform: rotate(-2deg);
-  margin-top: 0.15em;
-  font-size: 0.62em;
-  line-height: 1.2;
-}
-.recognition-heading h2 em { color: var(--gold); }
-
-/* Eyebrows & small caps labels */
-.eyebrow { font-family: var(--sans); font-weight: 500; letter-spacing: 0.2em; }
-
-/* Header: quieter, lighter nav like HAWA */
-.site-nav { font-family: var(--sans); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.02em; }
-.wordmark span { font-family: var(--serif); letter-spacing: 0.22em; font-weight: 500; }
-.wordmark small { font-family: var(--script); font-style: normal; font-size: 0.8rem; letter-spacing: 0.04em; opacity: 0.85; }
-
-/* Buttons: square, small tracked caps, cream-on-dark (HAWA "START WITH YOU") */
-.button, .site-nav .nav-cta {
-  border-radius: 0;
-  font-family: var(--sans);
   font-weight: 500;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  line-height: 1.5;
-  text-align: center;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
 }
+.hero h1 { font-size: clamp(2.6rem, 4.8vw, 4.6rem); line-height: 1.08; max-width: 16ch; }
+.dual-worlds-heading h2, .recognition-heading h2, .home-outcomes-heading h2,
+.contact h2, .section-intro h2, .story h2, .hawa h2, .evidence h2, .process h2, .faq h2 {
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.12;
+}
+.contact h2 { max-width: 18ch; }
+.home-outcomes-grid h3 { font-size: clamp(1.4rem, 1.9vw, 1.8rem); line-height: 1.2; }
+.recognition-card p { font-size: clamp(1.1rem, 1.3vw, 1.3rem); line-height: 1.35; }
+
+/* Emphasis inside headlines: plain italic, same colour family. No script, no glow. */
+.hero h1 em, .contact h2 em, .recognition-heading h2 em, h2 em {
+  font-family: inherit; font-style: italic; font-weight: 400;
+  color: inherit; opacity: 0.82; font-size: 1em; display: inline; transform: none; margin: 0;
+}
+
+/* Eyebrow labels: quiet, readable */
+.eyebrow { color: var(--gold); font-family: var(--sans); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.12em; }
+.hero .eyebrow, .contact .eyebrow, .manifesto .eyebrow, .hawa .eyebrow,
+.coaching-compass .eyebrow, .referral-section .eyebrow, .detail-contact .eyebrow { color: var(--gold-on-dark); }
+
+/* Header */
+.site-nav { font-family: var(--sans); font-weight: 400; font-size: 0.82rem; letter-spacing: 0.01em; }
+.wordmark span { font-family: var(--sans); font-weight: 500; font-size: 0.95rem; letter-spacing: 0.16em; }
+.wordmark small { font-family: var(--sans); font-style: normal; font-size: 0.62rem; letter-spacing: 0.08em; opacity: 0.8; }
+
+/* Buttons: square, solid, no effects */
+.button, .site-nav .nav-cta {
+  border-radius: 0; font-family: var(--sans); font-weight: 500; font-size: 0.74rem;
+  letter-spacing: 0.08em; line-height: 1.5; text-align: center; text-transform: uppercase;
+}
+.button:hover { transform: none; box-shadow: none; }
 .button-light { background: var(--cream); color: var(--forest); }
+.button-light:hover { background: #fff; }
 .button-forest { background: var(--forest); color: var(--cream); }
-.button:hover { transform: none; box-shadow: 4px 4px 0 var(--gold); }
-.site-nav .nav-cta { background: var(--cream); color: var(--forest); border: 0; padding: 1rem 1.4rem; }
-.site-nav .nav-cta.is-active { background: var(--gold); color: var(--forest); }
+.button-forest:hover { background: var(--forest-deep); }
+.coaching-compass .button-forest, .contact .button-forest { background: var(--cream); color: var(--forest); }
+.site-nav .nav-cta { background: var(--cream); color: var(--forest); border: 0; padding: 0.95rem 1.3rem; }
+.site-nav .nav-cta.is-active { background: #fff; color: var(--forest); }
 .text-link { font-family: var(--sans); font-weight: 400; }
 
-/* Hero: dark forest photo-style stage, square badges, torn-paper edge into cream */
-.hero {
-  background:
-    radial-gradient(circle at 78% 22%, rgba(186, 154, 89, 0.14), transparent 30%),
-    linear-gradient(160deg, var(--forest-deep), var(--forest));
-  padding-bottom: 7rem;
-}
-.hero::after {
-  content: "";
-  position: absolute; inset: auto 0 -1px 0;
-  width: auto; height: 28px;
-  border: 0; border-radius: 0; box-shadow: none;
-  background: var(--cream);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 28' preserveAspectRatio='none'%3E%3Cpath d='M0%2C28 L16%2C7 L34%2C15 L41%2C6 L50%2C10 L57%2C13 L69%2C5 L77%2C11 L96%2C6 L109%2C6 L128%2C5 L137%2C8 L144%2C14 L162%2C5 L175%2C5 L185%2C9 L204%2C7 L213%2C14 L228%2C13 L239%2C6 L251%2C10 L260%2C13 L268%2C14 L275%2C14 L287%2C12 L306%2C17 L322%2C12 L342%2C10 L357%2C8 L368%2C16 L381%2C6 L396%2C13 L417%2C10 L437%2C9 L445%2C6 L467%2C11 L478%2C17 L494%2C7 L515%2C11 L522%2C15 L530%2C17 L546%2C10 L563%2C14 L584%2C14 L604%2C6 L612%2C9 L633%2C16 L641%2C5 L656%2C15 L676%2C9 L694%2C15 L711%2C5 L731%2C10 L742%2C14 L751%2C12 L758%2C8 L773%2C7 L786%2C11 L804%2C12 L812%2C7 L832%2C11 L846%2C7 L865%2C13 L879%2C16 L898%2C10 L916%2C8 L926%2C6 L937%2C7 L950%2C15 L963%2C5 L984%2C14 L995%2C9 L1010%2C5 L1020%2C11 L1037%2C14 L1053%2C7 L1075%2C14 L1082%2C12 L1100%2C11 L1118%2C11 L1127%2C12 L1145%2C5 L1157%2C6 L1169%2C12 L1180%2C6 L1196%2C14 L1200%2C6 L1200%2C28 Z' fill='black'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 28' preserveAspectRatio='none'%3E%3Cpath d='M0%2C28 L16%2C7 L34%2C15 L41%2C6 L50%2C10 L57%2C13 L69%2C5 L77%2C11 L96%2C6 L109%2C6 L128%2C5 L137%2C8 L144%2C14 L162%2C5 L175%2C5 L185%2C9 L204%2C7 L213%2C14 L228%2C13 L239%2C6 L251%2C10 L260%2C13 L268%2C14 L275%2C14 L287%2C12 L306%2C17 L322%2C12 L342%2C10 L357%2C8 L368%2C16 L381%2C6 L396%2C13 L417%2C10 L437%2C9 L445%2C6 L467%2C11 L478%2C17 L494%2C7 L515%2C11 L522%2C15 L530%2C17 L546%2C10 L563%2C14 L584%2C14 L604%2C6 L612%2C9 L633%2C16 L641%2C5 L656%2C15 L676%2C9 L694%2C15 L711%2C5 L731%2C10 L742%2C14 L751%2C12 L758%2C8 L773%2C7 L786%2C11 L804%2C12 L812%2C7 L832%2C11 L846%2C7 L865%2C13 L879%2C16 L898%2C10 L916%2C8 L926%2C6 L937%2C7 L950%2C15 L963%2C5 L984%2C14 L995%2C9 L1010%2C5 L1020%2C11 L1037%2C14 L1053%2C7 L1075%2C14 L1082%2C12 L1100%2C11 L1118%2C11 L1127%2C12 L1145%2C5 L1157%2C6 L1169%2C12 L1180%2C6 L1196%2C14 L1200%2C6 L1200%2C28 Z' fill='black'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
-  right: 0; bottom: -1px;
-}
-.hero-lede { font-weight: 300; }
-.hero-proof strong { font-weight: 400; }
-.portrait-frame { border-color: rgba(243, 239, 230, 0.3); }
-.portrait-frame img { filter: saturate(0.9) contrast(0.98); }
-.orbit {
-  border-radius: 0; width: auto; height: auto; padding: 0.7rem 1rem;
-  font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.2em;
-  background: rgba(29, 36, 27, 0.6);
-}
-.hero-note {
-  background: transparent; color: #d9b878; border-radius: 0;
-  width: auto; aspect-ratio: auto; display: block; text-align: left;
-  font: 400 1.5rem/1.2 var(--script); letter-spacing: 0; text-transform: none;
-  transform: rotate(-4deg); right: auto; left: -5.5rem; bottom: 5rem;
-}
-@media (max-width: 900px) {
-  .hero-note { left: 0; bottom: -2.2rem; }
-}
+/* Hero: flat forest, straight edge, plain photograph. */
+.hero { background: var(--forest); padding-bottom: 5rem; }
+.hero::after { display: none; }
+.hero-lede { font-weight: 300; color: rgba(243, 239, 230, 0.82); }
+.hero-proof strong { font-family: var(--serif); font-weight: 500; color: var(--cream); }
+.portrait-frame { border: 0; padding: 0; border-radius: 0; aspect-ratio: 0.82; }
+.portrait-frame img { border-radius: 0; filter: none; object-position: 50% 20%; }
+.orbit, .hero-note { display: none; }
 
-/* Cream-led sections with hairline borders; square cards */
+/* Sections: cream and sand, hairline borders, square cards */
 .recognition, .career-arc, .evidence, .detail-tint, .why-coach-section { background: var(--sand); }
 .brand-strip, .home-outcomes, .coaching { background: var(--cream); }
-.recognition-card, .world-card, .story-card, .why-coach-session { border-radius: 0; background: rgba(243, 239, 230, 0.55); }
+.recognition-card, .world-card, .story-card, .why-coach-session { border-radius: 0; background: transparent; }
 .brand-arrow, .scale-options span { border-radius: 0; }
-.recognition-card span, .home-outcomes-grid span { font-family: var(--sans); font-weight: 500; letter-spacing: 0.18em; }
+.recognition-card span, .home-outcomes-grid span { font-family: var(--sans); font-weight: 500; letter-spacing: 0.1em; color: var(--gold); }
 .manifesto, .contact, .referral-section { background: var(--forest); }
-.hawa, .story-hawa-feature, .detail-contact { background: var(--forest-deep); }
-.coaching-compass { background: var(--forest-deep); }
+.hawa, .story-hawa-feature, .detail-contact, .coaching-compass { background: var(--forest-deep); }
 .compass-preview, .compass-result { background: var(--forest); }
+.world-card-image figcaption, .career-arc-image figcaption, .evidence-image p { letter-spacing: 0.08em; }
 
-/* Forms & inputs: square, hairline */
+/* Forms */
 input, textarea, select { border-radius: 0; font-family: var(--sans); }
+
+/* ==========================================================================
+   One type scale for every page (inner pages hard-code very large display sizes).
+   Page titles / section heads / card titles each get a single size.
+   ========================================================================== */
+:root {
+  --h1-size: clamp(2.5rem, 4.8vw, 4.4rem);
+  --h2-size: clamp(2rem, 3.6vw, 3.2rem);
+  --h3-size: clamp(1.4rem, 2vw, 1.9rem);
+}
+.detail-hero h1, .story-hero h1, .gut-hero h1, .coaching-hero .coaching-hero-copy h1,
+html[lang="bg"] .detail-hero h1 {
+  font: 500 var(--h1-size)/1.1 var(--serif); letter-spacing: -0.01em; max-width: 18ch;
+}
+.detail-intro h2, .story-columns h2, .referral-section h2, .detail-contact h2, .why-coach-heading h2,
+.bridge-copy h2, .coaching-hawa-copy h2, .story-journey-heading h2, .story-hawa-copy h2,
+.career-arc-intro h2, .compass-intro h2, .coaching-shifts-heading h2, .home-pathways-heading h2,
+.referral-mini h2, .gut-results-head h2, .gut-method-note h2, .gut-practice-header h2, .gut-daily-tips h2 {
+  font: 500 var(--h2-size)/1.15 var(--serif); letter-spacing: -0.01em; max-width: 22ch;
+}
+.story-chapter h3, .story-india-grid h3, .world-card-copy h3, .compass-result h3, .journey-grid h3,
+.review-prompt h3, .gut-step-heading h3, .gut-summary h3, .gut-full-answers h3 {
+  font: 500 var(--h3-size)/1.25 var(--serif); letter-spacing: -0.005em; max-width: 26ch;
+}
+.manifesto blockquote { font: 400 clamp(1.8rem, 3.4vw, 3rem)/1.25 var(--serif); letter-spacing: -0.01em; max-width: 26ch; }
+.detail-hero h1 em, .gut-hero h1 em { color: inherit; opacity: 0.85; font-style: italic; }
+.detail-hero, .gut-hero { background: var(--forest); }
+
+/* Straight-edged photography on inner pages (no arch frames) */
+.story-hero-portrait img, .coaching-hero-portrait img { border-radius: 0; filter: none; }
+.coaching-hero-portrait::before { display: none; }
+
+/* Gold labels must be readable on the dark hero panels */
+.detail-hero .eyebrow, .gut-hero .eyebrow, .story-hero .eyebrow, .coaching-hero .eyebrow,
+.story-hawa-feature .eyebrow, .coaching-hawa .eyebrow, .bridge .eyebrow { color: var(--gold-on-dark); }
+.story-hero-portrait figcaption { color: rgba(243, 239, 230, 0.7); letter-spacing: 0.08em; }
