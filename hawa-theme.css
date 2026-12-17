@@ -132,3 +132,23 @@ html[lang="bg"] .detail-hero h1 {
 .detail-hero .eyebrow, .gut-hero .eyebrow, .story-hero .eyebrow, .coaching-hero .eyebrow,
 .story-hawa-feature .eyebrow, .coaching-hawa .eyebrow, .bridge .eyebrow { color: var(--gold-on-dark); }
 .story-hero-portrait figcaption { color: rgba(243, 239, 230, 0.7); letter-spacing: 0.08em; }
+
+/* Homepage: single plain paragraph in "What happens in a session" */
+.home-outcomes-single { grid-template-columns: 1fr; border-top: 1px solid var(--line); border-left: 0; }
+.home-outcomes-single article { min-height: 0; border-right: 0; padding-left: 0; }
+.home-outcomes-single p { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.7; color: var(--ink); max-width: 42rem; }
+
+/* Keep the sturdy serif in Bulgarian (styles.css switches --serif for lang=bg) */
+html[lang="bg"] { --serif: "Source Serif 4", "Georgia", "Times New Roman", serif; }
+
+/* Headings that were sized for very large display type need wider columns now */
+.recognition-heading h2 { max-width: 24ch; }
+.home-outcomes-heading h2 { max-width: 16ch; }
+.home-outcomes { padding-block: clamp(3rem, 6vw, 5rem); }
+
+/* Featured quote: dark panel (a later rule in styles.css made it cream-on-sand) */
+.testimonial-feature.home-testimonial-feature { background: var(--forest); color: var(--cream); }
+.testimonial-feature.home-testimonial-feature .eyebrow { color: var(--gold-on-dark); }
+.testimonial-feature.home-testimonial-feature > p:nth-of-type(2) { color: rgba(243, 239, 230, 0.75); }
+.testimonial-feature.home-testimonial-feature > a { color: var(--cream); }
+.testimonial-feature blockquote { font: 400 clamp(1.8rem, 3.4vw, 3rem)/1.25 var(--serif); letter-spacing: -0.01em; max-width: 30ch; }
